@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salon SKY (skymassage.pl) — Аудит SEO, Google Maps и план роста</title>
+  <meta name="description" content="Краткий технический аудит skymassage.pl: найденные ошибки SEO и Google Maps, план выхода в Топ-3 и преимущества нового интерактивного прототипа Salon SKY." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bg: #060914;
+      --surface: #0D1429;
+      --surface-hi: #131D3A;
+      --border: rgba(226, 201, 168, 0.22);
+      --border-soft: rgba(155, 168, 199, 0.16);
+      --champagne: #E2C9A8;
+      --champagne-hi: #F2DEC2;
+      --crimson: #C83E59;
+      --crimson-hi: #E05671;
+      --pearl: #F4F6FB;
+      --slate: #A5B2CF;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(ellipse 80% 42% at 50% -8%, rgba(200, 62, 89, 0.16), transparent 62%),
+        radial-gradient(ellipse 68% 44% at 90% 10%, rgba(226, 201, 168, 0.11), transparent 58%),
+        var(--bg);
+      color: var(--pearl);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .sky-serif {
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+    .sky-card { background: var(--surface); border: 1px solid var(--border-soft); }
+    .sky-card-hi { background: var(--surface-hi); border: 1px solid var(--border); }
+    .sky-champagne { color: var(--champagne); }
+    .sky-crimson { color: var(--crimson-hi); }
+    .sky-muted { color: var(--slate); }
+    .sky-btn-primary {
+      background: linear-gradient(135deg, #F2DEC2 0%, #D9B78E 100%);
+      color: #080C18;
+    }
+    .sky-btn-primary:hover { filter: brightness(1.06); }
+    .sky-btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--pearl);
+      background: rgba(13, 20, 41, 0.72);
+    }
+    .sky-btn-ghost:hover { border-color: var(--champagne); background: rgba(226, 201, 168, 0.10); }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11px !important;
+      }
+      .no-print { display: none !important; }
+      .sky-card, .sky-card-hi {
+        background: #f9fafb !important;
+        border: 1px solid #d1d5db !important;
+        color: #111827 !important;
+        break-inside: avoid;
+        box-shadow: none !important;
+      }
+      .sky-champagne, .sky-crimson, h1, h2, h3, strong { color: #111827 !important; }
+      .sky-muted, p, li, td, th { color: #374151 !important; }
+      .badge-print {
+        background: #f3f4f6 !important;
+        border-color: #9ca3af !important;
+        color: #111827 !important;
+      }
+      a { color: #111827 !important; text-decoration: none !important; }
+      main { padding-top: 0 !important; gap: 14px !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#C83E59]/40 selection:text-[#F4F6FB]">
+
+  <!-- ACTION BAR (hidden in print) -->
+  <header class="no-print sticky top-0 z-40 backdrop-blur-xl bg-[#060914]/90 border-b border-[#E2C9A8]/15">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-full border border-[#E2C9A8]/55 bg-gradient-to-br from-[#C83E59]/35 to-[#0D1429] flex items-center justify-center sky-serif text-sm font-semibold text-[#F2DEC2] shrink-0">S</span>
+        <div class="leading-tight truncate">
+          <div class="sky-serif text-sm sm:text-base tracking-[0.1em] text-[#F4F6FB] truncate">SKY · АУДИТ SEO И GOOGLE MAPS</div>
+          <div class="text-[10px] uppercase tracking-[0.18em] sky-champagne">skymassage.pl · Warszawa</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="window.print()" class="sky-btn-ghost px-3 py-1.5 rounded-full text-xs font-medium transition-all">
+          Сохранить в PDF / Печать
+        </button>
+        <a href="https://galvanize7.github.io/sky-massage-preview/" target="_blank" rel="noopener" class="sky-btn-primary px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all">
+          Открыть прототип →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-9 space-y-6">
+
+    <!-- EXECUTIVE HEADER -->
+    <section class="sky-card-hi rounded-2xl p-6 sm:p-8 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="badge-print inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#E2C9A8]/35 bg-[#060914]/60 text-[11px] uppercase tracking-[0.18em] sky-champagne">
+          Технический разбор · Декабрь 2026
+        </span>
+        <span class="text-xs sky-muted">al. Jana Pawła II 61 · Warszawa · 10:00–05:00</span>
+      </div>
+
+      <div class="space-y-2.5">
+        <h1 class="sky-serif text-2xl sm:text-4xl font-normal leading-tight text-[#F4F6FB]">
+          Salon SKY (<span class="sky-champagne">skymassage.pl</span>) · Аудит SEO, Google Maps и концепция нового сайта
+        </h1>
+        <p class="text-sm sm:text-base text-[#D3DCF0] leading-relaxed max-w-3xl">
+          В вашей нише платная реклама Google Ads жёстко ограничена, поэтому <strong>Google Maps (Топ-3)</strong> и <strong>органический поиск</strong> дают основной поток новых гостей. Проверка живого сайта показала 4 конкретные технические ошибки, которые прямо сейчас мешают росту позиций и заявок — их устранение в связке с новым интерактивным сайтом позволит получать больше бронирований с того же спроса в Варшаве.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+        <div class="rounded-xl bg-[#060914]/65 border border-[#9BA8C7]/18 p-3">
+          <div class="text-[10px] uppercase tracking-wider sky-muted">HTML главной</div>
+          <div class="sky-serif text-xl sky-crimson mt-0.5">~498 КБ</div>
+          <div class="text-[11px] sky-muted">/ru/ — 515 КБ</div>
+        </div>
+        <div class="rounded-xl bg-[#060914]/65 border border-[#9BA8C7]/18 p-3">
+          <div class="text-[10px] uppercase tracking-wider sky-muted">Скрипты / CSS</div>
+          <div class="sky-serif text-xl sky-crimson mt-0.5">54–58 / 32</div>
+          <div class="text-[11px] sky-muted">без кэша HTML</div>
+        </div>
+        <div class="rounded-xl bg-[#060914]/65 border border-[#9BA8C7]/18 p-3">
+          <div class="text-[10px] uppercase tracking-wider sky-muted">Изображения</div>
+          <div class="sky-serif text-xl sky-champagne mt-0.5">0 WebP</div>
+          <div class="text-[11px] sky-muted">105 шт · 19 без alt</div>
+        </div>
+        <div class="rounded-xl bg-[#060914]/65 border border-[#9BA8C7]/18 p-3">
+          <div class="text-[10px] uppercase tracking-wider sky-muted">Отзывы Google</div>
+          <div class="sky-serif text-xl text-emerald-300 mt-0.5">~162</div>
+          <div class="text-[11px] sky-muted">сильная база для Топ-3</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 1: 4 CRITICAL LIVE BUGS -->
+    <section class="space-y-3">
+      <div class="flex items-baseline justify-between gap-2">
+        <h2 class="sky-serif text-xl sm:text-2xl text-[#F4F6FB]">1. Четыре критические ошибки на текущем <span class="sky-champagne">skymassage.pl</span></h2>
+        <span class="text-xs sky-crimson font-medium shrink-0">Приоритет: исправить в первую очередь</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <article class="sky-card rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="badge-print px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#C83E59]/22 border border-[#E05671]/45 text-[#FFD6DF]">Критично для Maps</span>
+            <span class="text-xs font-mono sky-muted">01</span>
+          </div>
+          <h3 class="sky-serif text-lg text-[#F4F6FB]">Конфликт NAP: индекс, телефон и название</h3>
+          <p class="text-xs sm:text-sm sky-muted leading-relaxed">
+            Google Maps ранжирует карточки по совпадению контактов на всех площадках. Сейчас главная и футер указывают <strong class="text-[#F4F6FB]">01-031 Warszawa</strong> и <strong class="text-[#F4F6FB]">+48 530 548 684</strong>, тогда как Политика конфиденциальности и Trustindex показывают <strong class="text-[#FFD6DF]">00-828 Warszawa</strong> и старый номер <strong class="text-[#FFD6DF]">+48 452 021 495</strong>. Название бренда чередуется: <em>Sky masaż</em>, <em>Sky Massage</em>, <em>Salon Sky</em>.
+          </p>
+        </article>
+
+        <article class="sky-card rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="badge-print px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#C83E59]/22 border border-[#E05671]/45 text-[#FFD6DF]">Микроразметка</span>
+            <span class="text-xs font-mono sky-muted">02</span>
+          </div>
+          <h3 class="sky-serif text-lg text-[#F4F6FB]">Ошибки в JSON-LD (Rank Math)</h3>
+          <p class="text-xs sm:text-sm sky-muted leading-relaxed">
+            Вместо профильного типа <strong class="text-[#F4F6FB]">DaySpa / HealthAndBeautyBusiness</strong> используется общий <code>LocalBusiness</code>. Нет полей <code>geo</code>, <code>hasMap</code>, <code>addressCountry: "PL"</code> и <code>sameAs</code>; часы заданы как <code>10:00-5:00</code> (без нуля); <code>addressRegion</code> указан как <em>Warszawa</em> вместо <em>Mazowieckie</em>. На <code>/kontakty/</code> — две конфликтующие организации, дубль телефона и пустое поле <em>«Выходные дни»</em>.
+          </p>
+        </article>
+
+        <article class="sky-card rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="badge-print px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#E2C9A8]/16 border border-[#E2C9A8]/45 text-[#F2DEC2]">Заголовки и сниппеты</span>
+            <span class="text-xs font-mono sky-muted">03</span>
+          </div>
+          <h3 class="sky-serif text-lg text-[#F4F6FB]">Окно 18+ ломает структуру H2 и превью в Google</h3>
+          <p class="text-xs sm:text-sm sky-muted leading-relaxed">
+            Плагин <code>sky-age-confirmation</code> вставляет <strong class="text-[#F4F6FB]">&lt;h2&gt;Czy masz ukończone 18 lat?&lt;/h2&gt;</strong> самым первым заголовком <code>H2</code> на всех страницах (PL, EN, RU), перебивая семантику услуг. Кроме того, в поиске Google для <code>/dziewczyny/</code> и <code>/masaz-erotyczny-warszawa/</code> вместо фото интерьера подтягивается <code>sky-age-confirmation/logo.png</code>.
+          </p>
+        </article>
+
+        <article class="sky-card rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="badge-print px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#E2C9A8]/16 border border-[#E2C9A8]/45 text-[#F2DEC2]">Скорость и индексация</span>
+            <span class="text-xs font-mono sky-muted">04</span>
+          </div>
+          <h3 class="sky-serif text-lg text-[#F4F6FB]">Перегрузка кода, каннибализация и тонкие профили</h3>
+          <p class="text-xs sm:text-sm sky-muted leading-relaxed">
+            Только HTML главной весит <strong class="text-[#F4F6FB]">~498 КБ</strong> (54–58 скриптов, 32 CSS, 105 фото без WebP, 19 без <code>alt</code>, 3× дублированное меню из 18 ссылок, без HTML-кэша). Страницы <code>/</code> и <code>/masaz-erotyczny-warszawa/</code> конкурируют за один запрос, а профили мастеров (<code>/chloe/</code>, <code>/maja/</code>, <code>/niki/</code>) отдают текст футера в сниппет Google.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOCK 2: GOOGLE MAPS GROWTH PLAN -->
+    <section class="sky-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="sky-serif text-xl sm:text-2xl text-[#F4F6FB]">2. План роста в Google Maps (Local Pack Топ-3)</h2>
+        <span class="text-xs sky-champagne">Больше звонков и маршрутов</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+        <div class="rounded-xl bg-[#060914]/55 border border-[#9BA8C7]/14 p-4 space-y-1.5">
+          <h3 class="font-semibold text-[#F4F6FB]">Единый NAP на всех площадках</h3>
+          <p class="sky-muted leading-relaxed">
+            Закрепить один эталон — <strong class="text-[#F4F6FB]">al. Jana Pawła II 61, 01-031 Warszawa</strong> и <strong class="text-[#F4F6FB]">+48 530 548 684</strong> — на сайте, в Политике конфиденциальности, Google Business Profile (GBP), Trustindex, Apple Maps и польских каталогах.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-[#060914]/55 border border-[#9BA8C7]/14 p-4 space-y-1.5">
+          <h3 class="font-semibold text-[#F4F6FB]">Полная упаковка карточки GBP</h3>
+          <p class="sky-muted leading-relaxed">
+            Категории: основная <em>Salon masażu / Massage spa</em> + доп. <em>Day spa</em>, <em>Wellness center</em>. Заполнить услуги с ценами в PLN, атрибуты (<em>бесплатный паркинг</em>, <em>работа до 05:00</em>, <em>джакузи SPA</em>) и поставить UTM-метку на кнопку сайта для точного учёта заявок.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-[#060914]/55 border border-[#9BA8C7]/14 p-4 space-y-1.5">
+          <h3 class="font-semibold text-[#F4F6FB]">Работа с ~162 отзывами как рычаг ранжирования</h3>
+          <p class="sky-muted leading-relaxed">
+            Отвечать на <strong class="text-[#F4F6FB]">100% отзывов за 24–48 ч</strong> на языке гостя (PL/EN/RU), естественно упоминая локацию и услуги. Поддерживать стабильный приток <strong class="text-[#F4F6FB]">1–3 новых отзывов в неделю</strong> через деликатное сообщение в WhatsApp после визита.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-[#060914]/55 border border-[#9BA8C7]/14 p-4 space-y-1.5">
+          <h3 class="font-semibold text-[#F4F6FB]">Свежие фото, посты и локальные запросы</h3>
+          <p class="sky-muted leading-relaxed">
+            Еженедельно добавлять реальные фото пентхауса (панорама Варшавы, джакузи, вход и паркинг) и публиковать 1 GBP-пост. Забирать свободный спрос: ночные часы (<code>22:00–05:00</code>), ориентиры <em>Wola / Śródmieście / Arkadia</em> и англоязычных гостей отелей (<code>/en/</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 3: HOW THE NEW PROTOTYPE BOOSTS SEO & CONVERSION -->
+    <section class="sky-card-hi rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="sky-serif text-xl sm:text-2xl text-[#F4F6FB]">3. Как новый прототип усиливает SEO и продажи</h2>
+          <p class="text-xs sm:text-sm sky-muted mt-0.5">Меньше отказов с Google Maps, выше время на сайте и средний чек</p>
+        </div>
+        <a href="https://galvanize7.github.io/sky-massage-preview/" target="_blank" rel="noopener" class="no-print sky-btn-primary px-4 py-2 rounded-full text-xs font-semibold shrink-0">
+          Открыть прототип →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl bg-[#060914]/60 border border-[#E2C9A8]/18 p-4 space-y-1.5">
+          <div class="sky-champagne font-semibold">Живая 180° сцена мастеров</div>
+          <p class="sky-muted leading-relaxed">
+            Гость сразу взаимодействует с мастерами вместо стены фото и сразу видит атмосферу пентхауса. Это резко снижает число мгновенных возвратов обратно в Google Maps (<em>pogo-sticking</em>).
+          </p>
+        </div>
+        <div class="rounded-xl bg-[#060914]/60 border border-[#E2C9A8]/18 p-4 space-y-1.5">
+          <div class="sky-champagne font-semibold">Переключатель залов День / Ночь</div>
+          <p class="sky-muted leading-relaxed">
+            Мгновенное переключение <em>Панорама Варшавы (закат/ночь)</em>, <em>Mirror &amp; Crimson</em> и <em>Jacuzzi SPA</em> продаёт премиальный уровень зала ещё до звонка в салон.
+          </p>
+        </div>
+        <div class="rounded-xl bg-[#060914]/60 border border-[#E2C9A8]/18 p-4 space-y-1.5">
+          <div class="sky-champagne font-semibold">Конструктор + 7 Extra-опций</div>
+          <p class="sky-muted leading-relaxed">
+            Вместо 25 разрозненных карточек — один наглядный расчёт в PLN с мгновенной отправкой готовой заявки в WhatsApp или Telegram. Выше конверсия и средний чек.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-xs sky-muted pt-0.5">
+        <strong class="text-[#F4F6FB]">Технический бонус:</strong> весь прототип со встроенными WebP-ресурсами легче, чем один только голый HTML текущей главной страницы — быстрый отклик на мобильных устройствах 4G/5G и готовность к высоким показателям Core Web Vitals.
+      </p>
+    </section>
+
+    <!-- BLOCK 4: 30-DAY EXECUTION PLAN -->
+    <section class="sky-card rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="sky-serif text-xl sm:text-2xl text-[#F4F6FB]">4. План внедрения на 30 дней</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-[#E2C9A8]/20 text-[11px] uppercase tracking-wider sky-champagne">
+              <th class="py-2 pr-4 whitespace-nowrap">Этап</th>
+              <th class="py-2 pr-4">Ключевые задачи</th>
+              <th class="py-2 whitespace-nowrap">Результат</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#9BA8C7]/14">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#F4F6FB] whitespace-nowrap">Неделя 1</td>
+              <td class="py-2.5 pr-4 sky-muted">Единый NAP (<code>01-031</code>, <code>+48 530 548 684</code>), чистая разметка <code>DaySpa</code> JSON-LD (<code>geo</code>, <code>hasMap</code>, часы), убрать <code>&lt;h2&gt;</code> из окна 18+ и поправить <code>og:image</code>.</td>
+              <td class="py-2.5 sky-champagne whitespace-nowrap">Чистые сигналы для Google</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#F4F6FB] whitespace-nowrap">Неделя 2</td>
+              <td class="py-2.5 pr-4 sky-muted">Запуск нового лёгкого сайта (минус 54 скрипта и 3× дубли меню), сжатие фото в WebP, заполнение 19 недостающих <code>alt</code>-тегов, кэширование.</td>
+              <td class="py-2.5 sky-champagne whitespace-nowrap">Быстрая загрузка и выше CR</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#F4F6FB] whitespace-nowrap">Неделя 3</td>
+              <td class="py-2.5 pr-4 sky-muted">Упаковка Google Business Profile (услуги с ценами PLN, атрибуты, UTM-ссылка), свежие фото залов и паркинга, старт ответов на все отзывы и еженедельных постов.</td>
+              <td class="py-2.5 sky-champagne whitespace-nowrap">Рост показов в Maps Топ-3</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#F4F6FB] whitespace-nowrap">Неделя 4</td>
+              <td class="py-2.5 pr-4 sky-muted">Развести <code>/</code> и <code>/masaz-erotyczny-warszawa/</code>, расширить уникальные описания профилей мастеров, усилить ночные запросы (<code>22:00–05:00</code>) и <code>/en/</code> под гостей отелей.</td>
+              <td class="py-2.5 sky-champagne whitespace-nowrap">Стабильный приток органики</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px] sky-muted border-t border-[#E2C9A8]/14">
+      <span>Подготовлено для Salon SKY · skymassage.pl · al. Jana Pawła II 61, 01-031 Warszawa</span>
+      <span>Прототип: <a href="https://galvanize7.github.io/sky-massage-preview/" target="_blank" rel="noopener" class="sky-champagne hover:underline">galvanize7.github.io/sky-massage-preview</a></span>
+    </footer>
+
+  </main>
+</body>
+</html>
